@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadpotato Uprising FPS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="menu" class="screen active">
+      <div class="fire-bg"></div>
+      <div class="menu-content">
+        <h1>Roadpotato Uprising</h1>
+        <p>Choose a hero. Face the red potato invasion.</p>
+        <button data-action="campaign">Campaign Mode</button>
+        <button data-action="settings">Settings</button>
+        <button data-action="exit">Exit Game</button>
+      </div>
+    </div>
+
+    <div id="character-select" class="screen">
+      <h2>Select Your Character</h2>
+      <div class="cards">
+        <button class="character" data-char="Michasus">
+          <span class="avatar">🗡️</span>
+          <strong>Michasus</strong>
+          <small>Precision striker</small>
+        </button>
+        <button class="character" data-char="Anus">
+          <span class="avatar">⚡</span>
+          <strong>Anus</strong>
+          <small>Storm sharpshooter</small>
+        </button>
+        <button class="character" data-char="Martus">
+          <span class="avatar">🔥</span>
+          <strong>Martus</strong>
+          <small>Fearless vanguard</small>
+        </button>
+      </div>
+    </div>
+
+    <div id="cutscene" class="screen">
+      <div class="cinematic-frame">
+        <h2>Campaign Intro</h2>
+        <p id="cutscene-text"></p>
+        <button id="skip-cutscene">Skip Cutscene</button>
+      </div>
+    </div>
+
+    <div id="hud" class="screen">
+      <canvas id="game-canvas" width="1000" height="600"></canvas>
+      <div class="hud-top">
+        <span id="hero-name"></span>
+        <span id="score">Score: 0</span>
+        <span id="wave">Wave: 1</span>
+        <span id="health">Health: 100</span>
+      </div>
+      <div class="crosshair">+</div>
+      <div id="toast"></div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+      <div class="panel">
+        <h3>Settings</h3>
+        <label>
+          <input type="checkbox" id="voice-toggle" checked />
+          Voice lines enabled
+        </label>
+        <label>
+          Music volume
+          <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.5" />
+        </label>
+        <button id="close-settings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
